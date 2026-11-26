@@ -498,7 +498,7 @@ body.is-mi .shell{overflow-x:clip}
     <div class="aw-btns">
       <button type="button" class="aw-main" id="awReg">Crear mi cuenta</button>
       <button type="button" class="aw-sec" id="awLogin">Ya tengo cuenta</button>
-      <a class="aw-skip" href="/?app=1">Explorar sin cuenta</a>
+      <a class="aw-skip" href="/?app=1" onclick="try{sessionStorage.setItem('sinchi_explorar','1')}catch(e){}">Explorar sin cuenta</a>
     </div>
   </div>
 </div>
@@ -983,7 +983,7 @@ $('#f-reg').addEventListener('submit', async (e) => {
   try {
     const j = await post('/registro', d);
     yo = j.usuario;
-    try { localStorage.setItem('sinchi_cuenta', '1'); } catch (_) {}
+    try { localStorage.setItem('sinchi_cuenta', '1'); localStorage.setItem('sinchi_sesion', '1'); } catch (_) {}
     $('#doneBtn').textContent = 'Ir a Mi SINCHI';
     $('#doneTitle').textContent = '¡Bienvenido al equipo, ' + (yo.nombre || '') + '!';
     $('#doneText').innerHTML = j.correo_enviado
@@ -1006,7 +1006,7 @@ $('#f-login').addEventListener('submit', async (e) => {
   busy(e.target, true, 'Entrando…');
   try {
     const j = await post('/entrar', { email, password, recordar: $('#l-keep').checked });
-    try { localStorage.setItem('sinchi_cuenta', '1'); } catch (_) {}
+    try { localStorage.setItem('sinchi_cuenta', '1'); localStorage.setItem('sinchi_sesion', '1'); } catch (_) {}
     e.target.reset(); pintarMi(j.usuario); toast('Qué bueno verte, ' + (j.usuario.nombre || '') + '.');
   } catch (x) { m.textContent = x.message; }
   busy(e.target, false);
@@ -1169,7 +1169,7 @@ $('#reenviar').addEventListener('click', async (e) => {
 });
 $('#salir').addEventListener('click', async () => {
   try { await post('/salir'); } catch (_) {}
-  yo = null; show('login'); toast('Cerraste sesión.');
+  yo = null; try { localStorage.removeItem('sinchi_sesion'); sessionStorage.removeItem('sinchi_explorar'); } catch (_) {} show('login'); toast('Cerraste sesión.');
 });
 
 // inicio
@@ -1185,7 +1185,7 @@ $('#salir').addEventListener('click', async () => {
   if (estado === 'verificada') toast(s.usuario ? '¡Correo confirmado! Tu cuenta está activa.' : '¡Correo confirmado! Ya puedes iniciar sesión.');
   if (estado === 'enlace-vencido') toast('El enlace venció. Inicia sesión y pide uno nuevo desde Mi SINCHI.', true);
   if (estado) history.replaceState(null, '', '/cuenta.html');
-  try { if (s.usuario) localStorage.setItem('sinchi_cuenta', '1'); } catch (_) {}
+  try { if (s.usuario) { localStorage.setItem('sinchi_cuenta', '1'); localStorage.setItem('sinchi_sesion', '1'); } else localStorage.removeItem('sinchi_sesion'); } catch (_) {}
 })();
 })();
 </script>

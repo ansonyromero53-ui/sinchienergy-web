@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head><meta charset="utf-8">
-<script>(function(){var a=matchMedia("(display-mode: standalone)").matches||navigator.standalone||/[?&]app=1/.test(location.search);if(a){document.documentElement.classList.add("is-app");try{localStorage.setItem("sinchi_instalada","1")}catch(e){}}})()</script>
+<script>(function(){var a=matchMedia("(display-mode: standalone)").matches||navigator.standalone||/[?&]app=1/.test(location.search);if(a){document.documentElement.classList.add("is-app");try{localStorage.setItem("sinchi_instalada","1");if(!localStorage.getItem("sinchi_sesion")&&!sessionStorage.getItem("sinchi_explorar")&&!/[?&]cant=/.test(location.search)){location.replace("/cuenta.html?app=1");return}}catch(e){}}})()</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SINCHI CARB · Bebida en gel de carbohidratos hecha en Perú</title>
