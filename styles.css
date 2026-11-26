@@ -363,3 +363,7 @@ body.lock .wa-float{display:none}
 .app-tabs a.on{color:#FF6A1A}
 .is-app body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .is-app .wa-float{bottom:calc(92px + env(safe-area-inset-bottom))!important}
+
+/* v32 · foto fundador cuadrada */
+.fund-foto{aspect-ratio:900/900}
+.fund-foto img{object-position:50% 40%}
