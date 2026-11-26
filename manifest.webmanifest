@@ -27,5 +27,19 @@
       "platform": "webapp",
       "url": "https://sinchienergy.com/manifest.webmanifest"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Tu plan de carrera",
+      "short_name": "Mi plan",
+      "description": "Calcula cuántos sachets necesitas para tu carrera",
+      "url": "/plan.html",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }
