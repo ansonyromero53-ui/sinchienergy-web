@@ -75,6 +75,8 @@ const sel = document.getElementById('prodSel');
       ps.length > 1 || ps[0].sabor
         ? '<optgroup label="' + esc(fmt) + '">' + ps.map((p) => '<option value="' + p.id + '">' + esc(p.txt) + '</option>').join('') + '</optgroup>'
         : '<option value="' + ps[0].id + '">' + esc(ps[0].txt) + '</option>').join('');
+    const cant = new URLSearchParams(location.search).get('cant');
+    if (cant) { const o = [...sel.options].find((x) => /RACE/i.test(x.textContent)); if (o) sel.value = o.value; const c = document.querySelector('#sepForm [name=cantidad]'); if (c) c.value = Math.min(50, Math.max(1, parseInt(cant, 10) || 1)); }
   } catch (_) { sel.innerHTML = '<option value="">No disponible ahora</option>'; }
 })();
 
