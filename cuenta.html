@@ -26,20 +26,35 @@
 .is-app body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .is-app .wa-float{bottom:calc(92px + env(safe-area-inset-bottom))!important}
 .app-welcome{display:none}
-.is-app .app-welcome:not([hidden]){display:flex;position:fixed;inset:0;z-index:100;flex-direction:column;justify-content:space-between;padding:calc(28px + env(safe-area-inset-top)) 26px calc(28px + env(safe-area-inset-bottom));background:radial-gradient(90% 60% at 50% 38%,rgba(255,106,26,.28),transparent 62%),#0A0908;overflow:hidden}
-.aw-top{display:flex;align-items:center;gap:10px;color:#F4F1EC;font:800 15px Archivo,sans-serif;letter-spacing:.16em}
+.is-app .app-welcome:not([hidden]){display:flex;position:fixed;inset:0;z-index:100;flex-direction:column;padding:calc(22px + env(safe-area-inset-top)) 24px calc(22px + env(safe-area-inset-bottom));background:#070605;overflow:hidden}
+.aw-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 45% at 50% 34%,rgba(255,106,26,.34),transparent 70%),radial-gradient(120% 60% at 50% 110%,rgba(255,106,26,.10),transparent 60%)}
+.aw-bg:after{content:"";position:absolute;left:50%;top:34%;width:120vw;height:120vw;max-width:720px;max-height:720px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(255,138,61,.10);box-shadow:0 0 0 60px rgba(255,138,61,.03),0 0 0 140px rgba(255,138,61,.02)}
+.aw-top{position:relative;display:flex;align-items:center;justify-content:space-between;color:#F4F1EC;font:800 14px Archivo,sans-serif;letter-spacing:.18em}
+.aw-top span{display:flex;align-items:center;gap:10px}
 .aw-top svg{fill:#FF6A1A}
-.aw-visual{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
-.aw-visual img{max-height:44vh;width:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6));animation:awFloat 5s ease-in-out infinite}
-@keyframes awFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.aw-copy h1{margin:0 0 12px;font:800 40px/1 Archivo,sans-serif;font-stretch:118%;color:#F4F1EC;letter-spacing:-.01em}
-.aw-copy p{margin:0 0 26px;color:#A7A099;font-size:15px;line-height:1.6}
-.aw-btns{display:flex;flex-direction:column;gap:12px}
-.aw-btns button,.aw-btns a{display:block;width:100%;text-align:center;padding:16px;border-radius:999px;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
-.aw-main{background:#FF6A1A;color:#0A0908;border:0;box-shadow:0 12px 40px rgba(255,106,26,.45)}
-.aw-sec{background:transparent;color:#F4F1EC;border:1px solid #3A332C}
-.aw-skip{margin-top:4px;color:#8d857c!important;font-size:14px!important;font-weight:500!important;padding:8px!important}
-@media(prefers-reduced-motion:reduce){.aw-visual img{animation:none}}
+.aw-top small{font:600 10px Inter,sans-serif;letter-spacing:.2em;color:#8d857c}
+.aw-visual{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:18px 0 10px}
+.aw-visual img{position:relative;max-height:34vh;width:auto;filter:drop-shadow(0 40px 50px rgba(0,0,0,.7));animation:awIn 1s cubic-bezier(.2,.8,.2,1) both,awFloat 6s ease-in-out 1s infinite}
+.aw-floor{width:46%;height:22px;margin-top:-4px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,106,26,.45),transparent);filter:blur(6px);animation:awGlow 6s ease-in-out 1s infinite}
+@keyframes awIn{from{opacity:0;transform:translateY(40px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes awFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+@keyframes awGlow{0%,100%{opacity:1;transform:scaleX(1)}50%{opacity:.6;transform:scaleX(.85)}}
+.aw-sheet{position:relative;padding:26px 22px 18px;border-radius:28px;background:rgba(22,18,14,.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.07);animation:awUp .9s cubic-bezier(.2,.8,.2,1) .25s both}
+@keyframes awUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.aw-kick{margin:0 0 10px;font:600 11px Inter,sans-serif;letter-spacing:.22em;color:#FF8A3D}
+.aw-copy h1{margin:0 0 10px;font:800 34px/1.02 Archivo,sans-serif;font-stretch:118%;color:#F4F1EC;letter-spacing:-.01em}
+.aw-copy p.aw-sub{margin:0 0 18px;color:#A7A099;font-size:14px;line-height:1.6}
+.aw-feats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
+.aw-feats li{flex:0 0 auto;padding:7px 11px;border-radius:999px;border:1px solid #2E2620;background:#100D0A;color:#D9D3CC;font:500 12px Inter,sans-serif}
+.aw-feats li b{color:#FF8A3D;font-weight:700;margin-right:4px}
+.aw-btns{display:flex;flex-direction:column;gap:10px}
+.aw-btns button,.aw-btns a{display:block;width:100%;text-align:center;padding:16px;border-radius:999px;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s}
+.aw-btns button:active,.aw-btns a:active{transform:scale(.98)}
+.aw-main{background:linear-gradient(180deg,#FF7A2E,#FF6A1A);color:#0A0908;border:0;box-shadow:0 14px 40px rgba(255,106,26,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.aw-sec{background:rgba(255,255,255,.04);color:#F4F1EC;border:1px solid #3A332C}
+.aw-skip{color:#8d857c!important;font-size:13px!important;font-weight:500!important;padding:10px 8px 2px!important}
+@media(max-height:700px){.aw-visual img{max-height:30vh}.aw-copy h1{font-size:28px}.aw-feats{display:none}}
+@media(prefers-reduced-motion:reduce){.aw-visual img,.aw-floor,.aw-sheet{animation:none}}
 </style>
 <style>
 :root{--ink:#0A0908;--ink2:#12100E;--line:#2A241F;--text:#F4F1EC;--muted:#8d857c;--soft:#b7aea4;--org:#FF6A1A;--org2:#FFB27A}
@@ -472,13 +487,16 @@ body.is-mi .shell{overflow-x:clip}
 </head>
 <body>
 <div class="app-welcome" id="appWelcome" hidden>
-  <div class="aw-top"><svg width="30" height="18" viewBox="0 0 34 20" aria-hidden="true"><path d="M2 18 L12 2 H18 L8 18 Z"/><path d="M14 18 L24 2 H30 L20 18 Z"/></svg>SINCHI CARB</div>
-  <div class="aw-visual"><img src="/assets/race-600.webp?v=3" alt="SINCHI CARB RACE, sachet de 60 g"></div>
-  <div class="aw-copy">
+  <div class="aw-bg"></div>
+  <div class="aw-top"><span><svg width="28" height="17" viewBox="0 0 34 20" aria-hidden="true"><path d="M2 18 L12 2 H18 L8 18 Z"/><path d="M14 18 L24 2 H30 L20 18 Z"/></svg>SINCHI CARB</span><small>HECHO EN LA LIBERTAD</small></div>
+  <div class="aw-visual"><img src="/assets/race-600.webp?v=3" alt="SINCHI CARB RACE, sachet de 60 g"><div class="aw-floor"></div></div>
+  <div class="aw-sheet aw-copy">
+    <p class="aw-kick">BIENVENIDO AL EQUIPO</p>
     <h1>Más fuerte que tus problemas.</h1>
-    <p>Crea tu cuenta para separar tu RACE, guardar tu plan de carrera y ser parte del Club SINCHI.</p>
+    <p class="aw-sub">Tu cuenta SINCHI: separa tu RACE, arma tu plan de carrera y sé de los primeros en el Club.</p>
+    <ul class="aw-feats"><li><b>01</b>Plan de carrera</li><li><b>02</b>Separa sin pagar hoy</li><li><b>03</b>Club SINCHI</li></ul>
     <div class="aw-btns">
-      <button type="button" class="aw-main" id="awReg">Crear cuenta</button>
+      <button type="button" class="aw-main" id="awReg">Crear mi cuenta</button>
       <button type="button" class="aw-sec" id="awLogin">Ya tengo cuenta</button>
       <a class="aw-skip" href="/?app=1">Explorar sin cuenta</a>
     </div>
