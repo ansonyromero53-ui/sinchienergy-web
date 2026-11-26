@@ -2,7 +2,7 @@
   "name": "SINCHI CARB",
   "short_name": "SINCHI CARB",
   "description": "Bebida en gel de carbohidratos hecha en Perú. Novedades, productos y separaciones.",
-  "start_url": "/?app=1",
+  "start_url": "/cuenta.html?app=1",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0A0908",

@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
+<script>(function(){var a=matchMedia("(display-mode: standalone)").matches||navigator.standalone||/[?&]app=1/.test(location.search);if(a){document.documentElement.classList.add("is-app");try{localStorage.setItem("sinchi_instalada","1")}catch(e){}}})()</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi cuenta · SINCHI CARB</title>
@@ -16,6 +18,28 @@
 <link rel="preload" href="/fonts/inter.woff2?v=1" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(/fonts/archivo.woff2?v=1) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(/fonts/inter.woff2?v=1) format('woff2')}.invite-img.invite-race{width:auto !important;height:340px;max-width:none !important;margin:-40px 30px -40px auto !important;transform:rotate(6deg)}
 @media (max-width:900px){.invite-img.invite-race{height:260px;margin:-20px auto 0 !important}}
+.app-tabs{display:none}
+.is-app .app-tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:90;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(10,9,8,.86);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid #221D18}
+.app-tabs a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;color:#8d857c;font:600 11px Inter,sans-serif;letter-spacing:.02em;text-decoration:none}
+.app-tabs a svg{width:22px;height:22px}
+.app-tabs a.on{color:#FF6A1A}
+.is-app body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.is-app .wa-float{bottom:calc(92px + env(safe-area-inset-bottom))!important}
+.app-welcome{display:none}
+.is-app .app-welcome:not([hidden]){display:flex;position:fixed;inset:0;z-index:100;flex-direction:column;justify-content:space-between;padding:calc(28px + env(safe-area-inset-top)) 26px calc(28px + env(safe-area-inset-bottom));background:radial-gradient(90% 60% at 50% 38%,rgba(255,106,26,.28),transparent 62%),#0A0908;overflow:hidden}
+.aw-top{display:flex;align-items:center;gap:10px;color:#F4F1EC;font:800 15px Archivo,sans-serif;letter-spacing:.16em}
+.aw-top svg{fill:#FF6A1A}
+.aw-visual{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.aw-visual img{max-height:44vh;width:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6));animation:awFloat 5s ease-in-out infinite}
+@keyframes awFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.aw-copy h1{margin:0 0 12px;font:800 40px/1 Archivo,sans-serif;font-stretch:118%;color:#F4F1EC;letter-spacing:-.01em}
+.aw-copy p{margin:0 0 26px;color:#A7A099;font-size:15px;line-height:1.6}
+.aw-btns{display:flex;flex-direction:column;gap:12px}
+.aw-btns button,.aw-btns a{display:block;width:100%;text-align:center;padding:16px;border-radius:999px;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.aw-main{background:#FF6A1A;color:#0A0908;border:0;box-shadow:0 12px 40px rgba(255,106,26,.45)}
+.aw-sec{background:transparent;color:#F4F1EC;border:1px solid #3A332C}
+.aw-skip{margin-top:4px;color:#8d857c!important;font-size:14px!important;font-weight:500!important;padding:8px!important}
+@media(prefers-reduced-motion:reduce){.aw-visual img{animation:none}}
 </style>
 <style>
 :root{--ink:#0A0908;--ink2:#12100E;--line:#2A241F;--text:#F4F1EC;--muted:#8d857c;--soft:#b7aea4;--org:#FF6A1A;--org2:#FFB27A}
@@ -447,6 +471,20 @@ body.is-mi .shell{overflow-x:clip}
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-M9N4279ZE2',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
 </head>
 <body>
+<div class="app-welcome" id="appWelcome" hidden>
+  <div class="aw-top"><svg width="30" height="18" viewBox="0 0 34 20" aria-hidden="true"><path d="M2 18 L12 2 H18 L8 18 Z"/><path d="M14 18 L24 2 H30 L20 18 Z"/></svg>SINCHI CARB</div>
+  <div class="aw-visual"><img src="/assets/race-600.webp?v=3" alt="SINCHI CARB RACE, sachet de 60 g"></div>
+  <div class="aw-copy">
+    <h1>Más fuerte que tus problemas.</h1>
+    <p>Crea tu cuenta para separar tu RACE, guardar tu plan de carrera y ser parte del Club SINCHI.</p>
+    <div class="aw-btns">
+      <button type="button" class="aw-main" id="awReg">Crear cuenta</button>
+      <button type="button" class="aw-sec" id="awLogin">Ya tengo cuenta</button>
+      <a class="aw-skip" href="/?app=1">Explorar sin cuenta</a>
+    </div>
+  </div>
+</div>
+
 <div class="shell">
   <aside class="side">
     <a class="logo" href="/" aria-label="SINCHI CARB inicio">
@@ -1125,6 +1163,7 @@ $('#salir').addEventListener('click', async () => {
   if (q.get('accion') === 'clave' && q.get('u') && q.get('t')) { show('nueva'); return; }
   if (s.usuario) pintarMi(s.usuario);
   else { let antes = ''; try { antes = localStorage.getItem('sinchi_cuenta') || ''; } catch (_) {} show(q.get('modo') === 'registro' || !antes ? 'reg' : 'login'); }
+  if (!s.usuario && document.documentElement.classList.contains('is-app') && !q.get('modo') && !q.get('accion')) { const w = $('#appWelcome'); w.hidden = false; $('#awReg').onclick = () => { w.hidden = true; show('reg'); }; $('#awLogin').onclick = () => { w.hidden = true; show('login'); }; }
   if (estado === 'verificada') toast(s.usuario ? '¡Correo confirmado! Tu cuenta está activa.' : '¡Correo confirmado! Ya puedes iniciar sesión.');
   if (estado === 'enlace-vencido') toast('El enlace venció. Inicia sesión y pide uno nuevo desde Mi SINCHI.', true);
   if (estado) history.replaceState(null, '', '/cuenta.html');
@@ -1132,5 +1171,6 @@ $('#salir').addEventListener('click', async () => {
 })();
 })();
 </script>
+<nav class="app-tabs" aria-label="Navegación de la app"><a href="/?app=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a><a href="/plan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c3-8 6 2 9-6s4-6 7-6"/><circle cx="4" cy="18" r="1.6"/><circle cx="20" cy="6" r="1.6"/></svg>Mi plan</a><a href="/?app=1#separar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Separar</a><a href="/cuenta.html" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Mi cuenta</a></nav>
 </body>
 </html>
